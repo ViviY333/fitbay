@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitBay Landing Page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --panel: #333333;
+      --surface: #f3f3f3;
+      --text: #ffffff;
+      --muted: #bebebe;
+      --lime: #c8ff2e;
+      --radius-xl: 28px;
+      --radius-pill: 999px;
+      --max-width: 1400px;
+      --ease-minor-spring: cubic-bezier(0.18, 0.89, 0.82, 1.04);
+    }
+
+    @keyframes reveal-up {
+      0% { opacity: 0; transform: translateY(80%); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes reveal-down {
+      0% { opacity: 0; transform: translateY(-80%); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes content-blur {
+      0% { filter: blur(0.3rem); }
+      100% { filter: blur(0); }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; }
+    body {
+      font-family: "Inter", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .module {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .site-nav {
+      position: fixed;
+      top: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      width: min(1100px, calc(100% - 32px));
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(150, 150, 150, 0.5);
+      background: rgba(46, 46, 47, 0.5);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 12px 20px;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+      overflow-x: auto;
+      opacity: 1;
+      transition: opacity .25s ease, transform .25s ease;
+    }
+
+    .site-nav.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -12px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      width: 14px;
+      height: 36px;
+      object-fit: contain;
+    }
+
+    .brand strong {
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .site-nav .brand {
+      gap: 0;
+    }
+
+    .site-nav .brand-logo-full {
+      width: 176px;
+      height: 40px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .menu {
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(12px, 3vw, 36px);
+      color: rgba(255, 255, 255, 0.82);
+      font-size: clamp(14px, 1.2vw, 20px);
+      white-space: nowrap;
+    }
+
+    .nav-cta {
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: #fff;
+      color: #282828;
+      font-size: clamp(14px, 1.2vw, 20px);
+      font-weight: 500;
+      padding: 10px 22px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    /* Module 1: Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image:
+        radial-gradient(ellipse at center, rgba(88, 88, 88, 0.62) 0%, rgba(8, 8, 8, 0.92) 72%),
+        url("https://www.figma.com/api/mcp/asset/60ea3192-0009-499b-8663-30978336d815");
+      background-size: cover;
+      background-position: center;
+      text-align: center;
+      padding: 180px 24px 120px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 5vw, 66px);
+      font-weight: 300;
+      letter-spacing: 0.03em;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 .highlight {
+      font-weight: 500;
+      color: #cbfb45;
+    }
+
+    .hero .subtitle {
+      font-size: clamp(16px, 2vw, 28px);
+      color: rgba(255, 255, 255, 0.86);
+      margin-bottom: 42px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-main,
+    .btn-ghost {
+      border: 0;
+      border-radius: var(--radius-pill);
+      padding: 14px 28px;
+      font-size: clamp(16px, 1.4vw, 24px);
+      cursor: pointer;
+      transition: transform .15s ease;
+    }
+
+    .btn-main {
+      background: #fff;
+      color: #282828;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-main .arrow {
+      width: 34px;
+      height: 34px;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-weight: 300;
+    }
+
+    .btn-main:hover,
+    .btn-ghost:hover { transform: translateY(-1px); }
+
+    /* Module 2: About */
+    .about {
+      background: var(--surface);
+      color: #333;
+      padding: 118px 0 88px;
+    }
+
+    .about .container {
+      width: min(1401px, calc(100% - clamp(32px, 13vw, 260px)));
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 48px;
+      align-items: start;
+      margin-bottom: 48px;
+    }
+
+    .about h2 {
+      font-size: clamp(38px, 3vw, 54px);
+      letter-spacing: -0.06em;
+      font-weight: 400;
+    }
+
+    .about p {
+      font-size: clamp(18px, 1.9vw, 36px);
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      max-width: 801px;
+      text-align: left;
+    }
+
+    .about p .wave-char {
+      display: inline-block;
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+
+    .about p.reveal-pending.wave-ready .wave-char {
+      opacity: 0;
+      filter: blur(0.3rem);
+      transform: translateY(80%);
+    }
+
+    .about p.is-revealed.wave-ready .wave-char {
+      animation-name: reveal-up, content-blur;
+      animation-duration: .7s, .7s;
+      animation-timing-function: var(--ease-minor-spring), ease;
+      animation-fill-mode: forwards, forwards;
+      animation-delay: calc(var(--wave-delay, 0) * 42ms), calc(var(--wave-delay, 0) * 42ms);
+    }
+
+    .about p .highlight {
+      color: #9cd207;
+      font-weight: 500;
+    }
+
+    .about-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 540px;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .about-card {
+      position: relative;
+      border-radius: 28.546px;
+      overflow: hidden;
+      isolation: isolate;
+      background: #1b1b1b;
+    }
+
+    .about-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(12, 12, 12, 0.02) 40%, rgba(12, 12, 12, 0.88) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .about-card-tag {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.92);
+      color: #1c1c1c;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 13px;
+      line-height: 1;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .about-card-content {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      z-index: 2;
+      color: #fff;
+      padding-right: 44px;
+      text-align: left;
+    }
+
+    .about-card-title {
+      color: #c8ff2e;
+      font-size: 16px;
+      line-height: 1.18;
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      margin-bottom: 4px;
+    }
+
+    .about-card-desc {
+      font-size: 14px;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      font-weight: 300;
+      margin: 0;
+      max-width: none;
+    }
+
+    .about-card-arrow {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(240, 240, 240, 0.2);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      line-height: 1;
+      text-decoration: none;
+    }
+
+    .about-coming {
+      margin-top: 28px;
+      text-align: center;
+      color: #7e7e7e;
+      font-size: 16px;
+      max-width: none;
+      width: 100%;
+    }
+
+    /* Module 3: Why FitBay */
+    .why {
+      background: var(--bg);
+      padding: 130px 0;
+    }
+
+    .why-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-size: clamp(40px, 3.5vw, 54px);
+      margin-bottom: 92px;
+      letter-spacing: -0.02em;
+    }
+
+    .why-title .fitbay-word {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .why-title .fitbay-word img {
+      width: 46px;
+      height: 46px;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 64px 140px;
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    .why-item {
+      text-align: center;
+      display: grid;
+      justify-items: center;
+      gap: 24px;
+    }
+
+    .why-badge {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+    }
+
+    .why-item p {
+      color: #dbdbdb;
+      font-size: clamp(22px, 1.55vw, 30px);
+      line-height: 1.35;
+      letter-spacing: -0.05em;
+    }
+
+    /* Module 4: Plans + Footer */
+    .plans {
+      background: var(--bg);
+      padding: 40px 0 0;
+    }
+
+    .plans h2 {
+      font-size: clamp(40px, 3.5vw, 54px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 54px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .pricing-card {
+      border-radius: 14px;
+      padding: 36px 34px 28px;
+      background: var(--panel);
+      color: #cecece;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      min-height: 580px;
+    }
+
+    .pricing-card.featured {
+      background: #fff;
+      color: #505050;
+    }
+
+    .plan-name {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 14px;
+      text-align: center;
+      color: inherit;
+      opacity: 0.95;
+    }
+
+    .plan-price {
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Space Grotesk";
+      font-size: 68px;
+      line-height: 1;
+      font-weight: 700;
+      color: inherit;
+      white-space: nowrap;
+    }
+
+    .plan-price small {
+      font-size: 36px;
+      font-weight: 500;
+      line-height: 1;
+      vertical-align: middle;
+      margin-right: 2px;
+    }
+
+    .plan-price span {
+      font-size: 36px;
+      font-weight: 400;
+      margin-left: 4px;
+    }
+
+    .plan-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+    }
+
+    .plan-list li {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      align-items: start;
+      gap: 10px;
+      font-size: 20px;
+      line-height: 1.35;
+    }
+
+    .plan-list img {
+      width: 22px;
+      height: 22px;
+      margin-top: 3px;
+    }
+
+    .plan-btn {
+      margin-top: auto;
+      border: 0;
+      border-radius: 7px;
+      background: #fff;
+      color: #797979;
+      font-size: 20px;
+      font-weight: 700;
+      height: 72px;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+    }
+
+    .pricing-card.featured .plan-btn {
+      background: var(--lime);
+      color: #2c2c2c;
+    }
+
+    .footer {
+      margin-top: 120px;
+      padding: 130px 0 42px;
+      background:
+        linear-gradient(180deg, #000 18%, rgba(76, 76, 76, 0.17) 54%, rgba(200, 255, 46, 0.48) 100%);
+    }
+
+    .footer-head {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .footer-head h3 {
+      font-size: clamp(40px, 3.6vw, 72px);
+      line-height: 1.08;
+      margin-bottom: 18px;
+    }
+
+    .footer-head h3 img {
+      width: min(765px, 100%);
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      object-fit: contain;
+      transform: translateY(-50px);
+    }
+
+    .footer-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: #bebebe;
+      font-family: "Poppins", "Noto Sans TC", sans-serif;
+      font-size: 20px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(14px, 2.1vw, 42px);
+      flex-wrap: wrap;
+    }
+
+    .footer-meta .brand {
+      gap: 0;
+    }
+
+    .footer-meta .brand .footer-brand-logo {
+      width: 168px;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .footer-links a {
+      font-size: 16px;
+    }
+
+    .footer-social {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-social img {
+      width: 22px;
+      height: 22px;
+    }
+
+    .footer-social a:first-child img {
+      width: 14px;
+    }
+
+    .copyright {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 200;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    @media (max-width: 1200px) {
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pricing-card { min-height: auto; }
+    }
+
+    @media (max-width: 980px) {
+      .site-nav {
+        justify-content: center;
+      }
+
+      .menu { justify-content: center; }
+      .why-grid { grid-template-columns: 1fr; gap: 46px; }
+
+      .about .container { width: min(1401px, calc(100% - 48px)); }
+      .about-grid { grid-template-columns: 1fr; gap: 22px; margin-bottom: 36px; }
+      .about-gallery { grid-template-columns: 1fr; }
+      .about p { max-width: none; }
+      .about-card-content { left: 14px; right: 14px; bottom: 12px; }
+      .about-card-title { font-size: 16px; }
+      .about-card-desc { font-size: 14px; font-weight: 300; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav" aria-label="主导航">
+    <a class="brand" href="#hero">
+      <img class="brand-logo-full" src="logo/FitBay字无背景.png" alt="FitBay">
+    </a>
+    <nav class="menu">
+      <a href="#hero">首頁</a>
+      <a href="#about">關於我們</a>
+      <a href="#plans">訂閱計畫</a>
+      <a href="#why">優惠</a>
+      <a href="#footer">聯絡我們</a>
+    </nav>
+    <button class="nav-cta" type="button">立即试用</button>
+  </header>
+
+  <!-- 模块 1：Hero -->
+  <section id="hero" class="module hero">
+    <div>
+      <h1>全港月費制<br><span class="highlight">無限預約</span>團體運動課程平台</h1>
+      <p class="subtitle">瑜伽 · 泰拳 · 普拉提 · HIIT · 更多</p>
+      <div class="hero-actions">
+        <button class="btn-main" type="button">
+          立即免費試 2 堂
+          <img class="arrow" src="https://www.figma.com/api/mcp/asset/9c3977d3-3b87-4ba8-9341-5f1a70d156ba" alt="">
+        </button>
+        <button class="btn-ghost" type="button">查看課程及價格</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块 2：About -->
+  <section id="about" class="module about">
+    <div class="container">
+      <div class="about-grid">
+        <h2>關於我們</h2>
+        <p>Fitbay 匯聚一群充滿熱誠、用心教學的專業導師，以<span class="highlight">創新靈活的預約模式和多元課程</span>，幫助大家輕鬆培養規律運動的習慣，讓運動不再是義務，而是你真正愛上、享受並堅持下去的生活方式。</p>
+      </div>
+      <div class="about-gallery">
+        <article class="about-card">
+          <img src="./hiit.png" alt="HIIT 高強度間歇訓練">
+          <span class="about-card-tag">HIIT 高強度間歇訓練</span>
+          <div class="about-card-content">
+            <h3 class="about-card-title">高效燃脂，提升心肺，塑造線條</h3>
+            <p class="about-card-desc">短短 45 分鐘，燃燒大量卡路里，適合想快速見效、增加代謝率的你</p>
+          </div>
+          <span class="about-card-arrow" aria-hidden="true">↗</span>
+        </article>
+        <article class="about-card">
+          <img src="https://www.figma.com/api/mcp/asset/5a26c418-c125-491e-b4f3-fea1f41bfa1f" alt="瑜伽">
+          <span class="about-card-tag">瑜伽</span>
+          <div class="about-card-content">
+            <h3 class="about-card-title">伸展，放鬆，平衡身心</h3>
+            <p class="about-card-desc">適合想改善柔軟度、減壓、提升專注力的你，基礎、流動、陰瑜伽多種風格</p>
+          </div>
+          <span class="about-card-arrow" aria-hidden="true">↗</span>
+        </article>
+        <article class="about-card">
+          <img src="https://www.figma.com/api/mcp/asset/bf94e7e9-6cc5-49dd-9c88-6c1b90a28cc5" alt="泰拳 Muay Thai">
+          <span class="about-card-tag">泰拳 Muay Thai</span>
+          <div class="about-card-content">
+            <h3 class="about-card-title">爆發力，協調性，壓力釋放</h3>
+            <p class="about-card-desc">正統泰拳技巧，結合踢、打、膝、肘，適合想練出力量、提升自信、徹底發洩的你</p>
+          </div>
+          <span class="about-card-arrow" aria-hidden="true">↗</span>
+        </article>
+      </div>
+      <p class="about-coming">更多運動 Coming soon</p>
+    </div>
+  </section>
+
+  <!-- 模块 3：Why FitBay -->
+  <section id="why" class="module why">
+    <div class="container">
+      <h2 class="why-title">
+        <span>為什麽選擇</span>
+        <span class="fitbay-word">
+          <img src="https://www.figma.com/api/mcp/asset/b9bf6fba-b1d3-472f-ac33-68ade37bff34" alt="">
+          <span>FitBay</span>
+        </span>
+      </h2>
+      <div class="why-grid">
+        <article class="why-item">
+          <img class="why-badge" src="https://www.figma.com/api/mcp/asset/20dffbcb-3abe-428b-8880-bf592a56dad4" alt="行程圖標">
+          <p>靈活自由 隨時隨地預約，無固定時間表<br>想練就練，唔使等下一堂</p>
+        </article>
+        <article class="why-item">
+          <span class="why-badge" style="position: relative; display: inline-block;">
+            <img src="https://www.figma.com/api/mcp/asset/c6b3f536-5c1e-4129-841b-85fb675089b6" alt="圓形底圖" style="position:absolute;inset:0;width:100%;height:100%;">
+            <img src="https://www.figma.com/api/mcp/asset/fb21b246-2f7b-4d4e-9196-0a58c941a408" alt="無限圖標" style="position:absolute;left:24px;top:24px;width:32px;height:32px;">
+          </span>
+          <p>真正無限 每月 $800 即可無限上課<br>不再計算單堂費用 無需簽約</p>
+        </article>
+        <article class="why-item">
+          <img class="why-badge" src="https://www.figma.com/api/mcp/asset/548ab7f6-9b19-4b96-a85f-a6b277a5ed98" alt="場地圖標">
+          <p>舒適場地 自然光充足，環境乾淨舒適總有一個靠近你</p>
+        </article>
+        <article class="why-item">
+          <img class="why-badge" src="https://www.figma.com/api/mcp/asset/719afbe8-dfed-4aee-a38a-908167841816" alt="習慣養成圖標">
+          <p>降低門檻，幫你養成習慣 從「開始」去到「堅持」</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块 4：Plans + Footer -->
+  <section id="plans" class="module plans">
+    <div class="container">
+      <h2>訂閱計畫</h2>
+      <div class="pricing-grid">
+        <article class="pricing-card">
+          <h3 class="plan-name">Student</h3>
+          <p class="plan-price"><small>$</small>599<span>/月</span></p>
+          <ul class="plan-list">
+            <li><img src="https://www.figma.com/api/mcp/asset/6616ec5d-b55b-4f23-a693-2c14f2147c16" alt="">無限堂全部課程</li>
+            <li><img src="https://www.figma.com/api/mcp/asset/6616ec5d-b55b-4f23-a693-2c14f2147c16" alt="">瑜伽 + 基礎 HIIT</li>
+            <li><img src="https://www.figma.com/api/mcp/asset/6616ec5d-b55b-4f23-a693-2c14f2147c16" alt="">只限平日日間（19:00 - 21:00）</li>
+            <li><img src="https://www.figma.com/api/mcp/asset/6616ec5d-b55b-4f23-a693-2c14f2147c16" alt="">全部場地</li>
+          </ul>
+          <button class="plan-btn" type="button">立即试用两堂</button>
+        </article>
+
+        <article class="pricing-card featured">
+          <h3 class="plan-name">Standard</h3>
+          <p class="plan-price"><small>$</small>699<span>/月</span></p>
+          <ul class="plan-list">
+            <li><img src="https://www.figma.com/api/mcp/asset/6616ec5d-b55b-4f23-a693-2c14f2147c16" alt="">無限堂全部課程</li>
+            <li><img src="https://www.figma.com/api/mcp/asset/6616ec5d-b55b-4f23-a693-2c14f2147c16" alt="">可全部課程（瑜伽、HIIT、泰拳等）</li>
+            <li><img src="https://www.figma.com/api/mcp/asset/6616ec5d-b55b-4f23-a693-2c14f2147c16" alt="">全時段</li>
+            <li><img src="https://www.figma.com/api/mcp/asset/6616ec5d-b55b-4f23-a693-2c14f2147c16" alt="">全部場地</li>
+          </ul>
+          <button class="plan-btn" type="button">立即试用两堂</button>
+        </article>
+
+        <article class="pricing-card">
+          <h3 class="plan-name">Premium</h3>
+          <p class="plan-price"><small>$</small>899<span>/月</span></p>
+          <ul class="plan-list">
+            <li><img src="https://www.figma.com/api/mcp/asset/6616ec5d-b55b-4f23-a693-2c14f2147c16" alt="">無限堂全部課程 + 優先預約權</li>
+            <li><img src="https://www.figma.com/api/mcp/asset/6616ec5d-b55b-4f23-a693-2c14f2147c16" alt="">全部課程 + 每月 1 堂進階/小組課</li>
+            <li><img src="https://www.figma.com/api/mcp/asset/6616ec5d-b55b-4f23-a693-2c14f2147c16" alt="">全時段 + 優先搶位全部場地</li>
+            <li><img src="https://www.figma.com/api/mcp/asset/6616ec5d-b55b-4f23-a693-2c14f2147c16" alt="">全部場地</li>
+            <li><img src="https://www.figma.com/api/mcp/asset/6616ec5d-b55b-4f23-a693-2c14f2147c16" alt="">每月 1 次免費導師 1 對 1 指導課 或 優先參加特別工作坊</li>
+          </ul>
+          <button class="plan-btn" type="button">立即试用两堂</button>
+        </article>
+      </div>
+    </div>
+
+    <footer id="footer" class="footer">
+      <div class="container">
+        <div class="footer-head">
+          <h3><img src="./footer.png" alt="FitBay 多種運動，一次滿足"></h3>
+        </div>
+        <div class="footer-meta">
+          <a class="brand" href="#hero">
+            <img class="footer-brand-logo" src="./logo/FitBay字无背景.png" alt="FitBay logo">
+          </a>
+          <div class="footer-links">
+            <a href="mailto:Cs@Fitbay.us">Cs@Fitbay.Us</a>
+            <a href="#">Our story</a>
+            <a href="#">Contact</a>
+          </div>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook"><img src="https://www.figma.com/api/mcp/asset/a8397189-a0c6-435d-a941-ea1a2e72ad55" alt=""></a>
+            <a href="https://www.instagram.com/fitbayhk/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><img src="https://www.figma.com/api/mcp/asset/bae41921-7b3d-4e5e-a7ec-47b6c443127c" alt=""></a>
+            <a href="#" aria-label="WhatsApp"><img src="https://www.figma.com/api/mcp/asset/adb2b7a2-91e6-4361-bfdf-9fd829fe4205" alt=""></a>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Fitbay. All Rights Reserved.</p>
+      </div>
+    </footer>
+  </section>
+<script>
+  (function () {
+    var nav = document.querySelector(".site-nav");
+    var footer = document.getElementById("footer");
+    var supportsObserver = "IntersectionObserver" in window;
+
+    if (nav && footer && supportsObserver) {
+      var observer = new IntersectionObserver(function (entries) {
+        var entry = entries[0];
+        if (!entry) return;
+        nav.classList.toggle("is-hidden", entry.isIntersecting);
+      }, {
+        root: null,
+        threshold: 0.01
+      });
+
+      observer.observe(footer);
+    }
+
+    var revealTexts = document.querySelectorAll("#about .about-grid p");
+    if (!revealTexts.length) return;
+
+    var wrapWaveChars = function (node, state) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        var text = node.textContent || "";
+        if (!text.length || !text.trim()) return;
+        var fragment = document.createDocumentFragment();
+        for (var i = 0; i < text.length; i += 1) {
+          var char = text[i];
+          var charNode = document.createElement("span");
+          charNode.className = "wave-char";
+          charNode.style.setProperty("--wave-delay", String(state.index));
+          charNode.textContent = char === " " ? "\u00A0" : char;
+          fragment.appendChild(charNode);
+          state.index += 1;
+        }
+        node.parentNode.replaceChild(fragment, node);
+        return;
+      }
+
+      if (node.nodeType !== Node.ELEMENT_NODE) return;
+      var children = Array.prototype.slice.call(node.childNodes);
+      children.forEach(function (child) {
+        wrapWaveChars(child, state);
+      });
+    };
+
+    revealTexts.forEach(function (item) {
+      wrapWaveChars(item, { index: 0 });
+      item.classList.add("wave-ready");
+      item.classList.add("reveal-pending");
+    });
+
+    if (!supportsObserver) {
+      revealTexts.forEach(function (item) {
+        item.classList.add("is-revealed");
+        item.classList.remove("reveal-pending");
+      });
+      return;
+    }
+
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-revealed");
+        entry.target.classList.remove("reveal-pending");
+        revealObserver.unobserve(entry.target);
+      });
+    }, {
+      root: null,
+      threshold: 0.35
+    });
+
+    revealTexts.forEach(function (item) {
+      revealObserver.observe(item);
+    });
+  })();
+</script>
+</body>
+</html>
