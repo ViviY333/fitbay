@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FitBay Landing Page</title>
+  <script>
+    document.documentElement.classList.add("js");
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
@@ -247,20 +250,49 @@
       text-align: left;
     }
 
-    .about p .wave-char {
+    html.js #about .about-grid p,
+    html.js #why .why-item p {
+      opacity: 0;
+    }
+
+    html.js #about .about-grid p.wave-ready,
+    html.js #why .why-item p.wave-ready {
+      opacity: 1;
+    }
+
+    html.js #about .about-grid p.wave-ready .wave-char,
+    html.js #why .why-item p.wave-ready .wave-char {
+      opacity: 0;
+      filter: blur(0.3rem);
+      transform: translateY(80%);
+    }
+
+    html.js #about .about-grid p.wave-ready.is-revealed .wave-char,
+    html.js #why .why-item p.wave-ready.is-revealed .wave-char {
+      animation-name: reveal-up, content-blur;
+      animation-duration: .7s, .7s;
+      animation-timing-function: var(--ease-minor-spring), ease;
+      animation-fill-mode: forwards, forwards;
+      animation-delay: calc(var(--wave-delay, 0) * 42ms), calc(var(--wave-delay, 0) * 42ms);
+    }
+
+    .about p .wave-char,
+    .why .why-item p .wave-char {
       display: inline-block;
       opacity: 1;
       filter: blur(0);
       transform: translateY(0);
     }
 
-    .about p.reveal-pending.wave-ready .wave-char {
+    .about p.reveal-pending.wave-ready .wave-char,
+    .why .why-item p.reveal-pending.wave-ready .wave-char {
       opacity: 0;
       filter: blur(0.3rem);
       transform: translateY(80%);
     }
 
-    .about p.is-revealed.wave-ready .wave-char {
+    .about p.is-revealed.wave-ready .wave-char,
+    .why .why-item p.is-revealed.wave-ready .wave-char {
       animation-name: reveal-up, content-blur;
       animation-duration: .7s, .7s;
       animation-timing-function: var(--ease-minor-spring), ease;
@@ -340,7 +372,7 @@
       margin-bottom: 4px;
     }
 
-    .about-card-desc {
+    .about p.about-card-desc {
       font-size: 14px;
       line-height: 1.2;
       letter-spacing: -0.03em;
@@ -357,7 +389,7 @@
       height: 34px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.24);
-      background: rgba(240, 240, 240, 0.2);
+      background-color: rgba(240, 240, 240, 0.4);
       color: #fff;
       display: grid;
       place-items: center;
@@ -370,7 +402,7 @@
       margin-top: 28px;
       text-align: center;
       color: #7e7e7e;
-      font-size: 16px;
+      font-size: 14px;
       max-width: none;
       width: 100%;
     }
@@ -645,7 +677,7 @@
       .about p { max-width: none; }
       .about-card-content { left: 14px; right: 14px; bottom: 12px; }
       .about-card-title { font-size: 16px; }
-      .about-card-desc { font-size: 14px; font-weight: 300; }
+      .about p.about-card-desc { font-size: 14px; font-weight: 300; }
     }
   </style>
 </head>
@@ -840,7 +872,7 @@
       observer.observe(footer);
     }
 
-    var revealTexts = document.querySelectorAll("#about .about-grid p");
+    var revealTexts = document.querySelectorAll("#about .about-grid p, #why .why-item p");
     if (!revealTexts.length) return;
 
     var wrapWaveChars = function (node, state) {
