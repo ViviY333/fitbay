@@ -250,16 +250,19 @@
       text-align: left;
     }
 
+    html.js #hero h1,
     html.js #about .about-grid p,
     html.js #why .why-item p {
       opacity: 0;
     }
 
+    html.js #hero h1.wave-ready,
     html.js #about .about-grid p.wave-ready,
     html.js #why .why-item p.wave-ready {
       opacity: 1;
     }
 
+    html.js #hero h1.wave-ready .wave-char,
     html.js #about .about-grid p.wave-ready .wave-char,
     html.js #why .why-item p.wave-ready .wave-char {
       opacity: 0;
@@ -267,6 +270,7 @@
       transform: translateY(80%);
     }
 
+    html.js #hero h1.wave-ready.is-revealed .wave-char,
     html.js #about .about-grid p.wave-ready.is-revealed .wave-char,
     html.js #why .why-item p.wave-ready.is-revealed .wave-char {
       animation-name: reveal-up, content-blur;
@@ -276,6 +280,7 @@
       animation-delay: calc(var(--wave-delay, 0) * 42ms), calc(var(--wave-delay, 0) * 42ms);
     }
 
+    .hero h1 .wave-char,
     .about p .wave-char,
     .why .why-item p .wave-char {
       display: inline-block;
@@ -284,6 +289,7 @@
       transform: translateY(0);
     }
 
+    .hero h1.reveal-pending.wave-ready .wave-char,
     .about p.reveal-pending.wave-ready .wave-char,
     .why .why-item p.reveal-pending.wave-ready .wave-char {
       opacity: 0;
@@ -291,6 +297,7 @@
       transform: translateY(80%);
     }
 
+    .hero h1.is-revealed.wave-ready .wave-char,
     .about p.is-revealed.wave-ready .wave-char,
     .why .why-item p.is-revealed.wave-ready .wave-char {
       animation-name: reveal-up, content-blur;
@@ -872,7 +879,7 @@
       observer.observe(footer);
     }
 
-    var revealTexts = document.querySelectorAll("#about .about-grid p, #why .why-item p");
+    var revealTexts = document.querySelectorAll("#hero h1, #about .about-grid p, #why .why-item p");
     if (!revealTexts.length) return;
 
     var wrapWaveChars = function (node, state) {
