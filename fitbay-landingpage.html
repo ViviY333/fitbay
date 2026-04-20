@@ -57,6 +57,15 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { width: 100%; }
+    html {
+      scroll-behavior: smooth;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+    section[id] {
+      scroll-margin-top: 104px;
+    }
     body {
       font-family: "Inter", "Noto Sans TC", sans-serif;
       background: var(--bg);
@@ -250,6 +259,13 @@
       font-weight: 300;
     }
 
+    a.btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
     .btn-main:hover,
     .btn-ghost:hover { transform: translateY(-1px); }
 
@@ -416,7 +432,7 @@
     }
 
     .about p.about-card-desc {
-      color: rgba(255, 255, 255, 1);
+      color: rgba(255, 255, 255, 0.6);
       font-size: 14px;
       line-height: 1.2;
       letter-spacing: -0.03em;
@@ -453,8 +469,9 @@
     .about-coming {
       margin-top: 28px;
       text-align: center;
-      color: #7e7e7e;
+      color: rgba(158, 158, 158, 1);
       font-size: 14px;
+      font-weight: 300;
       max-width: none;
       width: 100%;
     }
@@ -817,7 +834,7 @@
           立即免費試 2 堂
           <img class="arrow" src="https://www.figma.com/api/mcp/asset/9c3977d3-3b87-4ba8-9341-5f1a70d156ba" alt="">
         </button>
-        <button class="btn-ghost" type="button">查看課程及價格</button>
+        <a class="btn-ghost" href="#plans">查看課程及價格</a>
       </div>
     </div>
   </section>
